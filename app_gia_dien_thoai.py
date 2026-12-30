@@ -142,6 +142,53 @@ SIZES = [1680, 480, 240]
 
 CM = [[57, 5, 0, 0], [6, 44, 6, 0], [0, 11, 46, 7], [0, 2, 11, 45]]
 
+CATALOG = ('samsung|Galaxy A06|5000 6.7 50 8 60 2 0 25 2024|4/64/3190 6/128/3790\n'
+ 'g|Redmi 14C|5160 6.88 50 13 120 2 0 18 2024|4/128/3290\n'
+ 'r|Redmi 15C|6000 6.9 50 8 120 2 0 33 2025|4/128/3690 6/128/3990\n'
+ 'f|Redmi Note 14 4G|5500 6.67 108 20 120 2.2 0 33 2025|6/128/4990 8/128/5490 8/256/6290\n'
+ 'a|Galaxy A26 5G|5000 6.7 50 13 120 2.4 1 25 2025|6/128/6590 8/128/6990 8/256/7990\n'
+ 'a|Galaxy A36 5G|5000 6.7 50 12 120 2.4 1 45 2025|8/128/8290 8/256/9290 12/256/10290\n'
+ 'a|Galaxy A56 5G|5000 6.7 50 12 120 2.9 1 45 2025|8/128/9990 8/256/10990 12/256/11990\n'
+ 'j|Galaxy A35 5G|5000 6.6 50 13 120 2.4 1 25 2024|8/128/8290 8/256/9290\n'
+ 'j|Galaxy A55 5G|5000 6.6 50 32 120 2.75 1 25 2024|8/128/9990 8/256/10990\n'
+ 'i|Galaxy S24 FE|4700 6.7 50 10 120 3.1 1 25 2024|8/128/16990 8/256/18490\n'
+ 's|Galaxy S25|4000 6.2 50 12 120 4.47 1 25 2025|12/256/22990 12/512/26490\n'
+ 's|Galaxy S25+|4900 6.7 50 12 120 4.47 1 45 2025|12/256/26990 12/512/30490\n'
+ 's|Galaxy S25 Ultra|5000 6.9 200 12 120 4.47 1 45 2025|12/256/33990 12/512/37490 12/1024/44790\n'
+ 'x|Xiaomi 15|5240 6.36 50 32 120 4.32 1 90 2025|12/256/24990\n'
+ 'x|Xiaomi 15 Ultra|5410 6.73 50 32 120 4.32 1 90 2025|16/512/34990')
+
+LINKS = {'a': 'https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence',
+ 'j': 'https://news.samsung.com/vn/samsung-galaxy-a55-5g-va-galaxy-a35-5g-cai-tien-an-tuong-cung-bao-mat-toan-dien-cho-nguoi-dung',
+ 'i': 'https://news.samsung.com/vn/galaxy-s24-series-chinh-thuc-ra-mat-s24-fe-trai-nghiem-tron-bo-tinh-nang-galaxy-ai-dang-cap',
+ 'samsung': 'https://news.samsung.com/vn/samsung-ra-mat-galaxy-a06-thang-hang-trai-nghiem-man-hinh-cuc-dai-giai-tri-cuc-lau-voi-dien-thoai-pho-thong-ban-chay-nhat-galaxy-a',
+ 's': 'https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai',
+ 'r': 'https://cellphones.com.vn/dien-thoai-xiaomi-redmi-15c.html',
+ 'g': 'https://www.mi.com/vn/product/redmi-14-c/buy/',
+ 'f': 'https://websosanh.vn/tin-tuc/danh-gia-xiaomi-redmi-note-14-4g-chinh-hang-cuc-pham-nhung-van-co-got-chan-a-sin-c4-202501140953991.htm',
+ 'x': 'https://viettelstore.vn/tin-tuc/dat-truoc-xiaomi-15-series'}
+
+GAPS = [{'Mô hình': 'GNB',
+  'Train (%)': 82.68,
+  'Validation (%)': 80.42,
+  'Test (%)': 79.58,
+  'Train − Val (điểm %)': 2.26},
+ {'Mô hình': 'KNN',
+  'Train (%)': 82.8,
+  'Validation (%)': 78.54,
+  'Test (%)': 78.33,
+  'Train − Val (điểm %)': 4.26},
+ {'Mô hình': 'Decision Tree',
+  'Train (%)': 84.11,
+  'Validation (%)': 80.83,
+  'Test (%)': 77.92,
+  'Train − Val (điểm %)': 3.27},
+ {'Mô hình': 'Majority Voting',
+  'Train (%)': 84.58,
+  'Validation (%)': 81.67,
+  'Test (%)': 80.0,
+  'Train − Val (điểm %)': 2.92}]
+
 def label_price(price):
     return np.searchsorted([4_000_000, 8_000_000, 15_000_000], price, side="right")
 
@@ -313,61 +360,150 @@ def infer(values, models):
     return labels[0], counts.max(), tie[0], votes[0], prob, neighbors, steps, n
 
 def phone_inputs():
-    profile = st.selectbox("Cấu hình mẫu", list(PRESETS))
+    preset_labels = {
+        "Minh họa bỏ phiếu 2–1": "Minh họa bỏ phiếu 2–1 (Cao cấp)",
+        "RAM 4 GB · Bộ nhớ 128 GB · CPU 1.91 GHz": "Mẫu Giá rẻ · 4 GB / 128 GB / 1.91 GHz",
+        "RAM 4 GB · Bộ nhớ 256 GB · CPU 1.76 GHz": "Mẫu Tầm trung · 4 GB / 256 GB / 1.76 GHz",
+        "RAM 6 GB · Bộ nhớ 256 GB · CPU 2.04 GHz": "Mẫu Cận cao cấp · 6 GB / 256 GB / 2.04 GHz",
+        "RAM 16 GB · Bộ nhớ 512 GB · CPU 3.62 GHz": "Mẫu Cao cấp · 16 GB / 512 GB / 3.62 GHz",
+        "Minh họa ba phiếu khác nhau": "Minh họa hòa 3 phiếu (chọn theo Validation)",
+    }
+    groups = [
+        ("Hiệu năng và kết nối", [0, 1, 7, 8]),
+        ("Màn hình và pin", [3, 6, 2, 9]),
+        ("Camera và năm ra mắt", [4, 5, 10]),
+    ]
+    profile = st.selectbox(
+        "Cấu hình mẫu",
+        list(PRESETS),
+        format_func=lambda name: preset_labels.get(name, name),
+    )
     default = PRESETS[profile]
     values = [None] * len(FEATURES)
     with st.form("thong_so", border=False):
-        columns = st.columns(2)
-        for pos, j in enumerate([0, 1, 2, 9, 3, 6, 4, 5, 7, 10, 8]):
-            with columns[pos % 2]:
-                key = profile + FEATURES[j]
-                if j == 8:
-                    values[j] = st.selectbox(FIELDS[j], [0, 1], index=int(default[j]),
-                                             format_func=lambda v: "Có" if v else "Không", key=key)
-                else:
-                    number = float if j in (3, 7) else int
-                    values[j] = st.number_input(FIELDS[j], min_value=number(MINS[j]),
-                                                max_value=number(MAXS[j]), value=number(default[j]),
-                                                step=0.01 if number is float else 1, key=key)
-        st.form_submit_button("Phân loại mức giá", type="primary", use_container_width=True)
+        for title, indices in groups:
+            st.markdown(f"**{title}**")
+            columns = st.columns(2)
+            for pos, j in enumerate(indices):
+                with columns[pos % 2]:
+                    key = profile + FEATURES[j]
+                    if j == 8:
+                        values[j] = st.selectbox(FIELDS[j], [0, 1], index=int(default[j]),
+                                                 format_func=lambda v: "Có" if v else "Không", key=key)
+                    else:
+                        number = float if j in (3, 7) else int
+                        values[j] = st.number_input(FIELDS[j], min_value=number(MINS[j]),
+                                                    max_value=number(MAXS[j]), value=number(default[j]),
+                                                    step=0.01 if number is float else 1, key=key)
+        st.form_submit_button("Phân loại mức giá", type="primary", width="stretch")
     return values
+
+def similar_phones(values, label):
+    # Sai số theo thứ tự FEATURES. Mỗi dòng máy chỉ lấy một phiên bản.
+    tol = np.array([4, 128, 1000, .55, 48, 16, 30, .8, .5, 30, 3])
+    found = []
+    for line in CATALOG.splitlines():
+        key, name, specs, variants = line.split("|")
+        choices = []
+        for variant in variants.split():
+            ram, rom, price = map(int, variant.split("/"))
+            price *= 1000
+            if label_price(price) != label:
+                continue
+            v = np.array([ram, rom, *specs.split()], dtype=float)
+            d = np.abs(v - values) / tol
+            hits = int((d <= 1.000001).sum())
+            if hits >= 7 and d.mean() <= 1 and max(d[:2]) <= 1 and d[2] <= 1.5 and d[3] <= 1.5:
+                choices.append((d.mean(), price, name, hits, v, LINKS[key]))
+        if choices:
+            found.append(min(choices, key=lambda row: row[:2]))
+    return sorted(found, key=lambda row: row[:2])[:3]
+
+def show_phones(values, label):
+    st.divider()
+    st.subheader(f"Máy cùng phân khúc · {LABELS[label]}")
+    st.caption("Giá tham khảo tại Việt Nam khi ra mắt hoặc niêm yết. Giá bán hiện tại có thể khác.")
+    matches = similar_phones(values, label)
+    if not matches:
+        st.info("Chưa có máy đủ gần trong phân khúc này. Hãy thử cấu hình khác.")
+    for col, (_, price, name, hits, v, url) in zip(st.columns(max(1, len(matches))), matches):
+        with col.container(border=True):
+            st.markdown(f"**{name}**")
+            st.markdown(f"### {price:,} đ".replace(",", "."))
+            st.caption(f"{hits}/11 thông số trong ngưỡng · {'5G' if v[8] else '4G'}")
+            st.write(f"RAM {v[0]:g} GB · Bộ nhớ {v[1]:g} GB")
+            st.write(f"Pin {v[2]:g} mAh · Sạc {v[9]:g} W")
+            st.write(f"{v[3]:g} inch · {v[6]:g} Hz")
+            st.markdown(f"[Nguồn giá ↗]({url})")
+    with st.expander("Đối chiếu 11 thông số và cách chọn máy"):
+        st.caption("Cùng phân khúc giá, ít nhất 7/11 thông số trong ngưỡng. Xếp theo trung bình độ lệch chia cho ngưỡng, tối đa 1. RAM và bộ nhớ phải trong ngưỡng, pin và màn hình lệch tối đa 1,5 lần ngưỡng. 5G chỉ khớp khi giống nhau.")
+        def fmt(v):
+            return [("Có" if x else "Không") if i == 8 else f"{x:g}" for i,x in enumerate(v)]
+        rows = {"Thông số": FIELDS, "Bạn nhập": fmt(values)}
+        rows.update({name: fmt(v) for _, _, name, _, v, _ in matches})
+        rows["Sai số cho phép"] = ["4", "128", "1000", "0.55", "48", "16", "30", "0.8", "Trùng", "30", "3"]
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=424)
 
 def show_prediction(values, models):
     label, count, tie, votes, prob, neighbors, steps, n = infer(values, models)
     tally = f"{count}/3 phiếu" if not tie else "Ba phiếu khác nhau"
     st.markdown(f"""
     <div style="background:linear-gradient(115deg,#103856,#05695F);color:white;
-         border-radius:18px;padding:23px 26px;margin:0 0 10px">
-      <div style="color:#C7F7EA;font-size:13px;letter-spacing:1px">MAJORITY VOTING · {tally}</div>
-      <div style="font-size:34px;font-weight:750;line-height:1.35;margin:9px 0 0">{LABELS[label]}</div>
-      <div style="font-size:18px;color:#EEFAF6">{BANDS[label]} đồng</div>
+         border-radius:16px;padding:20px 24px;margin:0 0 12px">
+      <div style="color:#C7F7EA;font-size:13px;letter-spacing:0.8px">MAJORITY VOTING · {tally}</div>
+      <div style="font-size:32px;font-weight:750;line-height:1.3;margin:6px 0 2px">{LABELS[label]}</div>
+      <div style="font-size:17px;color:#EEFAF6">{BANDS[label]} đồng</div>
     </div>""", unsafe_allow_html=True)
     if tie:
         st.info(f"Hòa phiếu. Chọn {MODELS[PRIORITY]} theo kết quả Validation.")
-    for name, choice in zip(["Gaussian Naive Bayes", "KNN", "Decision Tree"], votes):
-        left, right = st.columns([1.45, 1])
-        left.write(name)
-        right.markdown(f"**{LABELS[choice]}**")
-    st.caption("Số phiếu thể hiện mức đồng thuận giữa ba mô hình.")
-    with st.expander("GNB · Xác suất theo mô hình"):
-        st.dataframe(pd.DataFrame({"Phân khúc": LABELS, "Xác suất (%)": (100*prob).round(3)}),
-                     hide_index=True)
+    cards = st.columns(3)
+    for col, (name, choice) in zip(cards, zip(["Gaussian Naive Bayes", "KNN", "Decision Tree"], votes)):
+        matched = choice == label
+        border = "#08776D" if matched else "rgba(128,128,128,0.35)"
+        bg = "rgba(8,119,109,0.12)" if matched else "rgba(128,128,128,0.06)"
+        col.markdown(
+            f"""<div style="border:1px solid {border};background:{bg};border-radius:12px;
+                padding:10px 12px;min-height:84px;margin:0 0 10px;
+                display:flex;flex-direction:column;justify-content:space-between">
+                <div style="font-size:12px;opacity:0.82;line-height:1.25">{name}</div>
+                <div style="font-size:16px;font-weight:700;margin-top:6px">{LABELS[choice]}</div>
+            </div>""",
+            unsafe_allow_html=True,
+        )
+    with st.expander("GNB · Xác suất theo phân khúc"):
+        st.dataframe(
+            pd.DataFrame({"Phân khúc": LABELS, "Xác suất (%)": (100 * prob).round(3)}),
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Xác suất (%)": st.column_config.ProgressColumn(
+                    "Xác suất (%)", min_value=0.0, max_value=100.0, format="%.2f%%"
+                )
+            },
+        )
     with st.expander(f"KNN · {K} láng giềng gần nhất"):
-        st.dataframe(neighbors, hide_index=True)
+        vote_counts = neighbors["Phân khúc"].value_counts()
+        summary = " · ".join(f"{name}: {int(vote_counts[name])}" for name in LABELS if name in vote_counts)
+        st.caption(f"Phân bố phiếu ({K} mẫu gần nhất): {summary}")
+        st.dataframe(neighbors, hide_index=True, width="stretch")
     with st.expander("Decision Tree · Đường đi đến lá"):
-        st.dataframe(pd.DataFrame(steps, columns=["Thuộc tính", "Giá trị", "So sánh", "Ngưỡng", "Mẫu"]),
-                     hide_index=True)
-        st.caption(f"Lá cuối có {n} mẫu Train.")
+        st.dataframe(
+            pd.DataFrame(steps, columns=["Thuộc tính", "Giá trị", "So sánh", "Ngưỡng", "Mẫu"]),
+            hide_index=True,
+            width="stretch",
+        )
+        st.caption(f"Lá cuối có {n} mẫu Train → {LABELS[votes[2]]}.")
+    return label
 
 def main():
     st.set_page_config(page_title="Phân loại mức giá điện thoại", page_icon="📱", layout="wide")
     st.markdown("""<style>
-    .block-container {max-width:1120px;padding-top:3.7rem;padding-bottom:2rem}
+    .block-container {max-width:1120px;padding-top:2.1rem;padding-bottom:2rem}
     div[data-testid="stFormSubmitButton"] button {background:#08776D;border-color:#08776D;
-      color:white;font-weight:650;min-height:2.9rem;border-radius:12px}
+      color:white;font-weight:650;min-height:2.8rem;border-radius:10px}
     </style>""", unsafe_allow_html=True)
     st.title("Phân loại mức giá điện thoại")
-    st.caption("11 thông số  ·  3 mô hình  ·  4 phân khúc  |  Dữ liệu mô phỏng, chỉ dùng cho học tập.")
+    st.caption("11 thông số · 3 mô hình · 4 phân khúc | Dữ liệu mô phỏng, chỉ dùng cho học tập.")
     csv = Path(__file__).resolve().with_name(FILE)
     if not csv.is_file():
         st.error(f"Đặt {FILE} cùng thư mục với ứng dụng rồi tải lại trang.")
@@ -379,27 +515,47 @@ def main():
         st.stop()
     demo, results = st.tabs(["Dự đoán", "Đánh giá mô hình"])
     with demo:
-        left, right = st.columns([1.1, 1], gap="large")
+        left, right = st.columns([1.05, 1], gap="large")
         with left:
             st.subheader("Thông số điện thoại")
             values = phone_inputs()
         with right:
             st.subheader("Kết quả phân loại")
-            show_prediction(values, models)
-            st.caption("Chỉnh thông số rồi bấm Phân loại mức giá để cập nhật kết quả.")
+            label = show_prediction(values, models)
+        show_phones(values, label)
     with results:
         st.subheader("Kết quả trên dữ liệu mô phỏng")
-        for col, title, num in zip(st.columns(3), ["Train", "Validation", "Test"], SIZES):
+        for col, title, num in zip(st.columns(3), ["Train (70%)", "Validation (20%)", "Test (10%)"], SIZES):
             col.metric(title, num)
         table = pd.DataFrame(REPORT).set_index("Mô hình")
-        st.dataframe(table)
-        st.caption("Chỉ số tính theo tỷ lệ từ 0 đến 1. Precision, Recall và F1 dùng trung bình macro.")
-        st.markdown(f"**KNN** dùng {METRIC} với K = {K}. "
-                    f"**Decision Tree** dùng {TREE_PARAMS[0]}, độ sâu tối đa {TREE_PARAMS[1]} "
-                    f"và tối thiểu {TREE_PARAMS[2]} mẫu mỗi lá.")
-        st.markdown("**Ma trận nhầm lẫn của Majority Voting**")
-        st.dataframe(pd.DataFrame(CM, columns=LABELS, index=LABELS))
-        st.caption("Hàng là nhãn thật, cột là nhãn dự đoán. Các bảng lấy từ lần chạy notebook đã xuất ứng dụng.")
+        st.dataframe(
+            table.style.format({
+                "Accuracy Val": "{:.4f}",
+                "Đúng trên Test": "{:d}",
+                "Accuracy Test": "{:.4f}",
+                "Precision": "{:.4f}",
+                "Recall": "{:.4f}",
+                "F1-macro": "{:.4f}",
+            }),
+            width="stretch",
+        )
+        st.caption(
+            f"KNN: {METRIC}, K = {K} · Decision Tree: {TREE_PARAMS[0]}, "
+            f"max_depth = {TREE_PARAMS[1]}, min_leaf = {TREE_PARAMS[2]} · "
+            f"Hòa phiếu ưu tiên {MODELS[PRIORITY]} (Validation). "
+            "Precision, Recall và F1 dùng trung bình macro."
+        )
+        with st.expander("Overfitting · So sánh Train, Validation và Test"):
+            st.dataframe(pd.DataFrame(GAPS), hide_index=True, width="stretch")
+            st.caption("KNN chọn K và khoảng cách trên Validation. Cây giới hạn độ sâu và số mẫu tối thiểu mỗi lá. KNN trên Train có tính chính mẫu đang xét.")
+        chart_col, cm_col = st.columns([1.15, 1], gap="large")
+        with chart_col:
+            st.markdown("**So sánh Accuracy Test và F1-macro**")
+            st.bar_chart(table[["Accuracy Test", "F1-macro"]], stack=False, horizontal=False)
+        with cm_col:
+            st.markdown("**Ma trận nhầm lẫn · Majority Voting**")
+            st.dataframe(pd.DataFrame(CM, columns=LABELS, index=LABELS), width="stretch")
+            st.caption("Hàng: nhãn thật · Cột: nhãn dự đoán (kết quả từ notebook trên dữ liệu mô phỏng).")
 
 cached_load = st.cache_resource(show_spinner="Đang chuẩn bị 3 mô hình…")(load_models)
 if __name__ == "__main__":

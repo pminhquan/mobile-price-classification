@@ -1,0 +1,33 @@
+﻿model,ram_gb,storage_gb,battery_mah,screen_inches,main_camera_mp,front_camera_mp,refresh_rate_hz,cpu_ghz,supports_5g,charging_w,release_year,price_vnd,price_source
+Galaxy A06,4,64,5000,6.7,50,8,60,2,0,25,2024,3190000,https://news.samsung.com/vn/samsung-ra-mat-galaxy-a06-thang-hang-trai-nghiem-man-hinh-cuc-dai-giai-tri-cuc-lau-voi-dien-thoai-pho-thong-ban-chay-nhat-galaxy-a
+Galaxy A06,6,128,5000,6.7,50,8,60,2,0,25,2024,3790000,https://news.samsung.com/vn/samsung-ra-mat-galaxy-a06-thang-hang-trai-nghiem-man-hinh-cuc-dai-giai-tri-cuc-lau-voi-dien-thoai-pho-thong-ban-chay-nhat-galaxy-a
+Redmi 14C,4,128,5160,6.88,50,13,120,2,0,18,2024,3290000,https://www.mi.com/vn/product/redmi-14-c/buy/
+Redmi 15C,4,128,6000,6.9,50,8,120,2,0,33,2025,3690000,https://cellphones.com.vn/dien-thoai-xiaomi-redmi-15c.html
+Redmi 15C,6,128,6000,6.9,50,8,120,2,0,33,2025,3990000,https://cellphones.com.vn/dien-thoai-xiaomi-redmi-15c.html
+Redmi Note 14 4G,6,128,5500,6.67,108,20,120,2.2,0,33,2025,4990000,https://websosanh.vn/tin-tuc/danh-gia-xiaomi-redmi-note-14-4g-chinh-hang-cuc-pham-nhung-van-co-got-chan-a-sin-c4-202501140953991.htm
+Redmi Note 14 4G,8,128,5500,6.67,108,20,120,2.2,0,33,2025,5490000,https://websosanh.vn/tin-tuc/danh-gia-xiaomi-redmi-note-14-4g-chinh-hang-cuc-pham-nhung-van-co-got-chan-a-sin-c4-202501140953991.htm
+Redmi Note 14 4G,8,256,5500,6.67,108,20,120,2.2,0,33,2025,6290000,https://websosanh.vn/tin-tuc/danh-gia-xiaomi-redmi-note-14-4g-chinh-hang-cuc-pham-nhung-van-co-got-chan-a-sin-c4-202501140953991.htm
+Galaxy A26 5G,6,128,5000,6.7,50,13,120,2.4,1,25,2025,6590000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A26 5G,8,128,5000,6.7,50,13,120,2.4,1,25,2025,6990000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A26 5G,8,256,5000,6.7,50,13,120,2.4,1,25,2025,7990000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A36 5G,8,128,5000,6.7,50,12,120,2.4,1,45,2025,8290000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A36 5G,8,256,5000,6.7,50,12,120,2.4,1,45,2025,9290000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A36 5G,12,256,5000,6.7,50,12,120,2.4,1,45,2025,10290000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A56 5G,8,128,5000,6.7,50,12,120,2.9,1,45,2025,9990000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A56 5G,8,256,5000,6.7,50,12,120,2.9,1,45,2025,10990000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A56 5G,12,256,5000,6.7,50,12,120,2.9,1,45,2025,11990000,https://news.samsung.com/vn/galaxy-a-series-bat-tay-hieuthuhai-mang-den-trai-nghiem-ai-hang-a-cho-gioi-tre-voi-awesome-intelligence
+Galaxy A35 5G,8,128,5000,6.6,50,13,120,2.4,1,25,2024,8290000,https://news.samsung.com/vn/samsung-galaxy-a55-5g-va-galaxy-a35-5g-cai-tien-an-tuong-cung-bao-mat-toan-dien-cho-nguoi-dung
+Galaxy A35 5G,8,256,5000,6.6,50,13,120,2.4,1,25,2024,9290000,https://news.samsung.com/vn/samsung-galaxy-a55-5g-va-galaxy-a35-5g-cai-tien-an-tuong-cung-bao-mat-toan-dien-cho-nguoi-dung
+Galaxy A55 5G,8,128,5000,6.6,50,32,120,2.75,1,25,2024,9990000,https://news.samsung.com/vn/samsung-galaxy-a55-5g-va-galaxy-a35-5g-cai-tien-an-tuong-cung-bao-mat-toan-dien-cho-nguoi-dung
+Galaxy A55 5G,8,256,5000,6.6,50,32,120,2.75,1,25,2024,10990000,https://news.samsung.com/vn/samsung-galaxy-a55-5g-va-galaxy-a35-5g-cai-tien-an-tuong-cung-bao-mat-toan-dien-cho-nguoi-dung
+Galaxy S24 FE,8,128,4700,6.7,50,10,120,3.1,1,25,2024,16990000,https://news.samsung.com/vn/galaxy-s24-series-chinh-thuc-ra-mat-s24-fe-trai-nghiem-tron-bo-tinh-nang-galaxy-ai-dang-cap
+Galaxy S24 FE,8,256,4700,6.7,50,10,120,3.1,1,25,2024,18490000,https://news.samsung.com/vn/galaxy-s24-series-chinh-thuc-ra-mat-s24-fe-trai-nghiem-tron-bo-tinh-nang-galaxy-ai-dang-cap
+Galaxy S25,12,256,4000,6.2,50,12,120,4.47,1,25,2025,22990000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Galaxy S25,12,512,4000,6.2,50,12,120,4.47,1,25,2025,26490000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Galaxy S25+,12,256,4900,6.7,50,12,120,4.47,1,45,2025,26990000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Galaxy S25+,12,512,4900,6.7,50,12,120,4.47,1,45,2025,30490000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Galaxy S25 Ultra,12,256,5000,6.9,200,12,120,4.47,1,45,2025,33990000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Galaxy S25 Ultra,12,512,5000,6.9,200,12,120,4.47,1,45,2025,37490000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Galaxy S25 Ultra,12,1024,5000,6.9,200,12,120,4.47,1,45,2025,44790000,https://news.samsung.com/vn/samsung-galaxy-s25-series-canh-tay-dac-luc-ai-tien-phong-thiet-lap-chuan-muc-moi-cho-dien-thoai-ai
+Xiaomi 15,12,256,5240,6.36,50,32,120,4.32,1,90,2025,24990000,https://viettelstore.vn/tin-tuc/dat-truoc-xiaomi-15-series
+Xiaomi 15 Ultra,16,512,5410,6.73,50,32,120,4.32,1,90,2025,34990000,https://viettelstore.vn/tin-tuc/dat-truoc-xiaomi-15-series
