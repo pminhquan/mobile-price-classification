@@ -1,0 +1,33 @@
+﻿model,ram_gb,storage_gb,price_vnd,nhan_gia,du_doan,dung
+Galaxy A06,4,64,3190000,0,0,True
+Galaxy A06,6,128,3790000,0,1,False
+Redmi 14C,4,128,3290000,0,1,False
+Redmi 15C,4,128,3690000,0,1,False
+Redmi 15C,6,128,3990000,0,1,False
+Redmi Note 14 4G,6,128,4990000,1,2,False
+Redmi Note 14 4G,8,128,5490000,1,2,False
+Redmi Note 14 4G,8,256,6290000,1,2,False
+Galaxy A26 5G,6,128,6590000,1,1,True
+Galaxy A26 5G,8,128,6990000,1,1,True
+Galaxy A26 5G,8,256,7990000,1,2,False
+Galaxy A36 5G,8,128,8290000,2,2,True
+Galaxy A36 5G,8,256,9290000,2,2,True
+Galaxy A36 5G,12,256,10290000,2,2,True
+Galaxy A56 5G,8,128,9990000,2,2,True
+Galaxy A56 5G,8,256,10990000,2,2,True
+Galaxy A56 5G,12,256,11990000,2,2,True
+Galaxy A35 5G,8,128,8290000,2,1,False
+Galaxy A35 5G,8,256,9290000,2,1,False
+Galaxy A55 5G,8,128,9990000,2,2,True
+Galaxy A55 5G,8,256,10990000,2,2,True
+Galaxy S24 FE,8,128,16990000,3,2,False
+Galaxy S24 FE,8,256,18490000,3,3,True
+Galaxy S25,12,256,22990000,3,3,True
+Galaxy S25,12,512,26490000,3,3,True
+Galaxy S25+,12,256,26990000,3,3,True
+Galaxy S25+,12,512,30490000,3,3,True
+Galaxy S25 Ultra,12,256,33990000,3,3,True
+Galaxy S25 Ultra,12,512,37490000,3,3,True
+Galaxy S25 Ultra,12,1024,44790000,3,3,True
+Xiaomi 15,12,256,24990000,3,3,True
+Xiaomi 15 Ultra,16,512,34990000,3,3,True
