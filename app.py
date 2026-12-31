@@ -67,7 +67,7 @@ def load(version):
 
 
 train, cuts, enc, models, winners = load(SOURCE.stat().st_mtime_ns)
-st.caption("24110259   /   SMARTPHONES V6   •   KNN & DECISION TREE")
+st.caption("SMARTPHONES V6   •   KNN & DECISION TREE")
 st.title("Ước tính giá và mức đánh giá")
 st.write(
     "Nhập một cấu hình để nhận hai dự đoán. Giá theo dữ liệu Ấn Độ, đơn vị rupee (INR)."
@@ -99,8 +99,11 @@ if submit:
         FIELDS[k] for k in FIELDS if not train[k].min() <= x[k] <= train[k].max()
     ]
     if outside or x["brand_name"] not in enc.brands:
+        items = outside + (
+            ["Hãng chưa có trong Train"] if x["brand_name"] not in enc.brands else []
+        )
         st.warning(
-            "Có thông số hoặc hãng ngoài phạm vi Train. Kết quả có thể kém chính xác."
+            f"Ngoài phạm vi Train: {', '.join(items)}. Kết quả có thể kém chính xác."
         )
     out = predict_one(x, enc, models, winners)
     a, b = st.columns(2)
@@ -134,6 +137,17 @@ if submit:
                 columns={**FIELDS, "model": "Điện thoại", "price": "Giá (INR)"}
             ),
             hide_index=True,
+            column_config={
+                "Điện thoại": st.column_config.TextColumn(
+                    "Điện thoại", width="large"
+                ),
+                "Giá (INR)": st.column_config.NumberColumn(
+                    "Giá (INR)", format="%,d"
+                ),
+                "Khoảng cách": st.column_config.NumberColumn(
+                    "Khoảng cách", format="%.3f"
+                ),
+            },
         )
         st.caption(
             "Lọc trong ±20% giá dự đoán rồi xếp theo khoảng cách Euclidean. Khoảng cách nhỏ hơn là gần hơn."
