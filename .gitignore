@@ -1,0 +1,14 @@
+﻿__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.ruff_cache/
+.pytest_cache/
+.env
+.DS_Store
+Thumbs.db
+data/smartphones_multitask.csv
