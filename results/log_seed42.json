@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "task": "price",
+  "model": "DT-log",
+  "params": "{'depth': 10, 'leaf': 1}",
+  "winner_main": "DT",
+  "train": 525,
+  "val": 177,
+  "test": 177,
+  "cut1": 75,
+  "cut2": 82,
+  "MAE": 6285.78694450338,
+  "RMSE": 11369.385740058344,
+  "R2": 0.7312908972137339
+}

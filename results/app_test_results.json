@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Samsung Galaxy M13 5G",
+    "prediction": {
+      "price": 16219.09756097561,
+      "rating_class": 0
+    },
+    "error_INR": 2220.0975609756097,
+    "warnings": [],
+    "suggestions": [
+      {
+        "Điện thoại": "Samsung Galaxy A22 5G",
+        "Giá (INR)": 17990,
+        "RAM (GB)": 6.0,
+        "Bộ nhớ (GB)": 128.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.6,
+        "Khoảng cách": 0.342
+      },
+      {
+        "Điện thoại": "Samsung Galaxy A14 5G",
+        "Giá (INR)": 16499,
+        "RAM (GB)": 4.0,
+        "Bộ nhớ (GB)": 64.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.6,
+        "Khoảng cách": 0.407
+      },
+      {
+        "Điện thoại": "Samsung Galaxy A13 5G",
+        "Giá (INR)": 17990,
+        "RAM (GB)": 4.0,
+        "Bộ nhớ (GB)": 64.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.5,
+        "Khoảng cách": 1.01
+      }
+    ]
+  },
+  {
+    "name": "Motorola Moto G62 5G",
+    "prediction": {
+      "price": 18515.717557251908,
+      "rating_class": 1
+    },
+    "error_INR": 3516.717557251908,
+    "warnings": [],
+    "suggestions": [
+      {
+        "Điện thoại": "Motorola Moto G62 (8GB RAM + 128GB)",
+        "Giá (INR)": 16499,
+        "RAM (GB)": 8.0,
+        "Bộ nhớ (GB)": 128.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.55,
+        "Khoảng cách": 0.125
+      },
+      {
+        "Điện thoại": "Motorola Moto G82 5G",
+        "Giá (INR)": 18999,
+        "RAM (GB)": 6.0,
+        "Bộ nhớ (GB)": 128.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.6,
+        "Khoảng cách": 1.0
+      },
+      {
+        "Điện thoại": "Motorola Moto G71 5G",
+        "Giá (INR)": 16999,
+        "RAM (GB)": 6.0,
+        "Bộ nhớ (GB)": 128.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.4,
+        "Khoảng cách": 1.055
+      }
+    ]
+  },
+  {
+    "name": "OnePlus 11 5G",
+    "prediction": {
+      "price": 53844.333333333336,
+      "rating_class": 2
+    },
+    "error_INR": 1154.6666666666642,
+    "warnings": [],
+    "suggestions": [
+      {
+        "Điện thoại": "OnePlus 10T (12GB RAM + 256GB)",
+        "Giá (INR)": 50999,
+        "RAM (GB)": 12.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 4800.0,
+        "Màn hình (inch)": 6.7,
+        "Khoảng cách": 0.411
+      },
+      {
+        "Điện thoại": "OnePlus Ace Pro",
+        "Giá (INR)": 47990,
+        "RAM (GB)": 12.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 4800.0,
+        "Màn hình (inch)": 6.7,
+        "Khoảng cách": 0.411
+      },
+      {
+        "Điện thoại": "OnePlus 9T",
+        "Giá (INR)": 44999,
+        "RAM (GB)": 8.0,
+        "Bộ nhớ (GB)": 128.0,
+        "Pin (mAh)": 4500.0,
+        "Màn hình (inch)": 6.55,
+        "Khoảng cách": 0.592
+      }
+    ]
+  },
+  {
+    "name": "Ngoài miền",
+    "prediction": {
+      "price": 53844.333333333336,
+      "rating_class": 2
+    },
+    "error_INR": null,
+    "warnings": [
+      "Có thông số hoặc hãng ngoài phạm vi Train. Kết quả có thể kém chính xác."
+    ],
+    "suggestions": [
+      {
+        "Điện thoại": "OPPO Reno 9 Pro Plus",
+        "Giá (INR)": 45999,
+        "RAM (GB)": 16.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 4700.0,
+        "Màn hình (inch)": 6.7,
+        "Khoảng cách": 3.195
+      },
+      {
+        "Điện thoại": "Realme GT 2 Pro 5G (12GB RAM + 256GB)",
+        "Giá (INR)": 46999,
+        "RAM (GB)": 12.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.7,
+        "Khoảng cách": 3.418
+      },
+      {
+        "Điện thoại": "Xiaomi 14",
+        "Giá (INR)": 54999,
+        "RAM (GB)": 12.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 5000.0,
+        "Màn hình (inch)": 6.43,
+        "Khoảng cách": 3.418
+      }
+    ]
+  },
+  {
+    "name": "Lặp lại OnePlus",
+    "prediction": {
+      "price": 53844.333333333336,
+      "rating_class": 2
+    },
+    "error_INR": 1154.6666666666642,
+    "warnings": [],
+    "suggestions": [
+      {
+        "Điện thoại": "OnePlus 10T (12GB RAM + 256GB)",
+        "Giá (INR)": 50999,
+        "RAM (GB)": 12.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 4800.0,
+        "Màn hình (inch)": 6.7,
+        "Khoảng cách": 0.411
+      },
+      {
+        "Điện thoại": "OnePlus Ace Pro",
+        "Giá (INR)": 47990,
+        "RAM (GB)": 12.0,
+        "Bộ nhớ (GB)": 256.0,
+        "Pin (mAh)": 4800.0,
+        "Màn hình (inch)": 6.7,
+        "Khoảng cách": 0.411
+      },
+      {
+        "Điện thoại": "OnePlus 9T",
+        "Giá (INR)": 44999,
+        "RAM (GB)": 8.0,
+        "Bộ nhớ (GB)": 128.0,
+        "Pin (mAh)": 4500.0,
+        "Màn hình (inch)": 6.55,
+        "Khoảng cách": 0.592
+      }
+    ]
+  }
+]

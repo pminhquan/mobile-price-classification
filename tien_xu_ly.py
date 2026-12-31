@@ -19,12 +19,12 @@ def buoc_2_trung(df):
 
 
 # %% Chia tập trước khi tính bất kỳ thống kê học từ dữ liệu nào.
-def chia_tap(df):
+def chia_tap(df, seed=SEED):
     # Các cấu hình giống hệt nhau cùng thuộc một tập.
     groups = df.groupby(FEATURES, dropna=False).ngroup()
 
     def split(part, fraction):
-        splitter = GroupShuffleSplit(n_splits=1, test_size=fraction, random_state=SEED)
+        splitter = GroupShuffleSplit(n_splits=1, test_size=fraction, random_state=seed)
         a, b = next(splitter.split(part, groups=groups.loc[part.index]))
         return part.iloc[a], part.iloc[b]
 
@@ -45,10 +45,10 @@ def tao_nhan(train, df):
     return cuts
 
 
-def prepare(save=False):
+def prepare(save=False, seed=SEED):
     raw = pd.read_csv(SOURCE)
     df = buoc_2_trung(buoc_1_thieu(raw))
-    parts = chia_tap(df)
+    parts = chia_tap(df, seed)
     cuts = tao_nhan(parts[0], df)
     for name, part in zip(["Train", "Validation", "Test"], parts):
         df.loc[part.index, "split"] = name

@@ -67,7 +67,7 @@ def load(version):
 
 
 train, cuts, enc, models, winners = load(SOURCE.stat().st_mtime_ns)
-st.caption("24110259   /   SMARTPHONES V6   •   KNN & DECISION TREE")
+st.caption("SMARTPHONES V6   •   KNN & DECISION TREE")
 st.title("Ước tính giá và mức đánh giá")
 st.write(
     "Nhập một cấu hình để nhận hai dự đoán. Giá theo dữ liệu Ấn Độ, đơn vị rupee (INR)."

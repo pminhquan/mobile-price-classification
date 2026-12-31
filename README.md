@@ -1,10 +1,10 @@
-# 24110259 • Dự đoán giá bán và phân loại mức đánh giá điện thoại
+# Dự đoán giá bán và phân loại mức đánh giá điện thoại
 
-Một cấu hình được gửi đến hai mô hình độc lập. Ứng dụng hiển thị giá ước tính theo INR và mức điểm trong V6. Mỗi nhiệm vụ so sánh KNN với Decision Tree. Cả hai cây thắng trên Validation, mỗi cây học một mục tiêu riêng.
+Một cấu hình được gửi đến hai mô hình độc lập. Ứng dụng hiển thị giá ước tính theo INR và mức điểm trong V6. Mỗi nhiệm vụ so sánh KNN với Decision Tree. Với seed 42, cả hai cây thắng trên Validation, mỗi cây học một mục tiêu riêng.
 
 ## Mở trên PyCharm
 
-Giải nén vào thư mục ngắn như `C:\ML`. Mở thư mục ML_Phone, chọn môi trường Python rồi chạy lần lượt trong Terminal.
+Giải nén vào thư mục ngắn như `C:\ML`. Mở thư mục chứa main.py, chọn môi trường ảo Python 3.12 rồi chạy lần lượt trong Terminal.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -12,7 +12,34 @@ python main.py
 python -m streamlit run app.py
 ```
 
-Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Dùng Python 3.12 để gần môi trường kiểm tra.
+Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Đã kiểm tra trên Python 3.12.16. Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
+
+## Tái lập các bảng trong báo cáo
+
+Chạy từng lệnh độc lập tại thư mục chứa `main.py`. Các lệnh tự đọc CSV gốc. Thư mục `results/` có sẵn kết quả tham khảo và được tạo lại khi chạy. Các CSV trong đó là bảng kết quả, chỉ có một tập dữ liệu đầu vào trong `data/`.
+
+| Mục | Lệnh | Kết quả trong results/ |
+|---|---|---|
+| 3.3 | `python vi_du.py` | vi_du_knn.csv và vi_du_cay.csv, 4 máy giả định × 4 đặc trưng |
+| 4.1 | `python eda.py` | eda.png, missing.png, spearman.png và spearman.csv |
+| 4.2–4.5 | `python main.py` | validation.csv, test.csv, confusion_*.csv, gain_goc.csv, iqr_train.csv và overfitting.png |
+| 4.5 | `python baseline.py` | baseline.csv, trung vị giá và lớp đa số Train |
+| 4.4.1, 4.6 | `python thuc_nghiem_bo_sung.py` | error_by_phone.csv, error_by_band.csv, repeated_holdout.csv, summary.csv, log_grid.csv, log_seed42.json, stats.json và biểu đồ |
+| 4.7 | `python app_test.py` | demo_cases.json và app_test_results.json, 5 lượt bấm và kiểm tra gợi ý ở từng lượt |
+
+Phụ lục D có thể dùng thẳng các lệnh trong bảng. Tất cả mã thực nghiệm nằm trong dự án. AppTest chạy tự động, không cần khởi động máy chủ trước. Nếu thấy cảnh báo missing ScriptRunContext khi chạy AppTest, kiểm tra kết quả TC01–TC06 và mã thoát của tiến trình.
+
+### Kết quả mở rộng
+
+Baseline trên Test seed 42 đạt MAE 13.267,51 INR và F1-macro 0,1850. Mỗi lần chia với seed 42, 7, 21, 63 và 84 đều học lại ngưỡng lớp, Encoder và chọn cấu hình bằng Validation. Seed 63 có ngưỡng 76 và 82, các seed còn lại có ngưỡng 75 và 82. Các tập Test có thể giao nhau. Bảng summary.csv dùng độ lệch chuẩn mẫu.
+
+| Phương pháp | MAE trung bình (INR) | RMSE trung bình (INR) | F1-macro trung bình |
+|---|---:|---:|---:|
+| KNN | 8.008,85 | 24.670,97 | 0,7401 |
+| DT | 8.002,51 | 19.062,73 | 0,7844 |
+| DT-log | 7.737,90 | 21.984,51 | — |
+
+DT thắng phân loại trên Validation cả 5 lần, còn hồi quy chỉ thắng ở seed 42. DT-log giảm MAE trung bình 3,31% so với DT nhưng tăng RMSE. Đây là thử nghiệm bổ sung sau khi đã xem kết quả gốc. Ứng dụng vẫn dùng mô hình chính ở seed 42.
 
 ## Mở đúng phần khi vấn đáp
 
@@ -42,7 +69,7 @@ Bấm Ctrl+F và tìm tên hàm hoặc chữ “Bước”. Các phần có dấ
 [Smartphones Dataset trên Kaggle](https://www.kaggle.com/datasets/informrohit1/smartphones-dataset) • [Bản CSV V6 trên GitHub](https://github.com/somnath-97/Smartphone_Dataset_Analysis/blob/main/smartphones_cleaned_v6.csv)
 
 - data/smartphones_cleaned_v6.csv giữ nguyên bản V6 đã được người đăng làm sạch. 980 mẫu, 26 cột, 46 hãng. Giá trong dữ liệu dùng INR. Chưa có căn cứ xác định rating là điểm hài lòng của khách hàng.
-- data/smartphones_multitask.csv có 879 mẫu đủ hai nhãn. Bảng giữ các ô thiếu cho đến khi Encoder biến đổi. Tên máy dùng để tra cứu, rating để tạo lớp. Cả hai và hai nhãn đều bị loại khỏi đầu vào.
+- main.py sinh data/smartphones_multitask.csv gồm 879 mẫu đủ hai nhãn. Bảng giữ các ô thiếu cho đến khi Encoder biến đổi. Tên máy dùng để tra cứu, rating để tạo lớp. Cả hai và hai nhãn đều bị loại khỏi đầu vào.
 - Loại 101 mẫu thiếu rating có thể gây thiên lệch vì trung vị giá của chúng là 54.999 INR so với 19.990 INR ở nhóm có điểm. EDA đánh dấu hai tên máy cần xác minh. Không tự xóa hoặc thay giá do chưa có dữ liệu thay thế. Gợi ý máy chỉ để minh họa.
 - Chọn 14 thuộc tính về phần cứng, kết nối và hãng để người dùng dễ nhập. Tên máy dễ gây ghi nhớ. Bỏ PCA để giữ ý nghĩa ngưỡng của cây. Hãng chưa gặp được mã hóa toàn 0. Các cột giá, điểm và phân lớp không được đưa vào X.
 

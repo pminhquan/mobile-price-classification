@@ -1,6 +1,5 @@
-﻿__pycache__/
-*.pyc
-*.pyo
+__pycache__/
+*.py[cod]
 .venv/
 venv/
 env/
@@ -9,6 +8,7 @@ env/
 .ruff_cache/
 .pytest_cache/
 .env
+.streamlit/secrets.toml
 .DS_Store
 Thumbs.db
 data/smartphones_multitask.csv
