@@ -1,4 +1,4 @@
-# 24110259 • Dự đoán giá bán và phân loại mức đánh giá điện thoại
+# • Dự đoán giá bán và phân loại mức đánh giá điện thoại
 
 Một cấu hình được gửi đến hai mô hình độc lập. Ứng dụng hiển thị giá ước tính theo INR và mức điểm trong V6. Mỗi nhiệm vụ so sánh KNN với Decision Tree. Cả hai cây thắng trên Validation, mỗi cây học một mục tiêu riêng.
 
