@@ -1,0 +1,105 @@
+[
+  {
+    "name": "Samsung Galaxy M13 5G",
+    "x": {
+      "ram_capacity": 6.0,
+      "internal_memory": 128.0,
+      "processor_speed": 2.2,
+      "battery_capacity": 5000.0,
+      "fast_charging": 15.0,
+      "screen_size": 6.5,
+      "refresh_rate": 90.0,
+      "primary_camera_rear": 50.0,
+      "primary_camera_front": 5.0,
+      "resolution_width": 720.0,
+      "resolution_height": 1600.0,
+      "has_5g": 1.0,
+      "has_nfc": 0.0,
+      "brand_name": "samsung"
+    },
+    "price": 13999,
+    "label": 0
+  },
+  {
+    "name": "Motorola Moto G62 5G",
+    "x": {
+      "ram_capacity": 6.0,
+      "internal_memory": 128.0,
+      "processor_speed": 2.2,
+      "battery_capacity": 5000.0,
+      "fast_charging": 33.0,
+      "screen_size": 6.55,
+      "refresh_rate": 120.0,
+      "primary_camera_rear": 50.0,
+      "primary_camera_front": 16.0,
+      "resolution_width": 1080.0,
+      "resolution_height": 2400.0,
+      "has_5g": 1.0,
+      "has_nfc": 0.0,
+      "brand_name": "motorola"
+    },
+    "price": 14999,
+    "label": 1
+  },
+  {
+    "name": "OnePlus 11 5G",
+    "x": {
+      "ram_capacity": 12.0,
+      "internal_memory": 256.0,
+      "processor_speed": 3.2,
+      "battery_capacity": 5000.0,
+      "fast_charging": 100.0,
+      "screen_size": 6.7,
+      "refresh_rate": 120.0,
+      "primary_camera_rear": 50.0,
+      "primary_camera_front": 16.0,
+      "resolution_width": 1440.0,
+      "resolution_height": 3216.0,
+      "has_5g": 1.0,
+      "has_nfc": 1.0,
+      "brand_name": "oneplus"
+    },
+    "price": 54999,
+    "label": 2
+  },
+  {
+    "name": "Ngoài miền",
+    "x": {
+      "ram_capacity": 64,
+      "internal_memory": 256.0,
+      "processor_speed": 3.2,
+      "battery_capacity": 5000.0,
+      "fast_charging": 100.0,
+      "screen_size": 6.7,
+      "refresh_rate": 120.0,
+      "primary_camera_rear": 50.0,
+      "primary_camera_front": 16.0,
+      "resolution_width": 1440.0,
+      "resolution_height": 3216.0,
+      "has_5g": 1.0,
+      "has_nfc": 1.0,
+      "brand_name": "Khác"
+    }
+  },
+  {
+    "name": "Lặp lại OnePlus",
+    "x": {
+      "ram_capacity": 12.0,
+      "internal_memory": 256.0,
+      "processor_speed": 3.2,
+      "battery_capacity": 5000.0,
+      "fast_charging": 100.0,
+      "screen_size": 6.7,
+      "refresh_rate": 120.0,
+      "primary_camera_rear": 50.0,
+      "primary_camera_front": 16.0,
+      "resolution_width": 1440.0,
+      "resolution_height": 3216.0,
+      "has_5g": 1.0,
+      "has_nfc": 1.0,
+      "brand_name": "oneplus"
+    },
+    "price": 54999,
+    "label": 2
+  }
+]
