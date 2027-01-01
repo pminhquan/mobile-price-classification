@@ -12,7 +12,7 @@ python main.py
 python -m streamlit run app.py
 ```
 
-Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Đã kiểm tra trên Python 3.12.16. Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
+Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Đã kiểm tra trên Python 3.12.16 và xác minh nghiệm thu cuối trên Python 3.12.10. Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
 
 ## Tái lập các bảng trong báo cáo
 
@@ -27,7 +27,7 @@ Chạy từng lệnh độc lập tại thư mục chứa `main.py`. Các lệnh
 | 4.4.1, 4.6 | `python thuc_nghiem_bo_sung.py` | error_by_phone.csv, error_by_band.csv, repeated_holdout.csv, summary.csv, log_grid.csv, log_seed42.json, stats.json và biểu đồ |
 | 4.7 | `python app_test.py` | demo_cases.json và app_test_results.json, 5 lượt bấm và kiểm tra gợi ý ở từng lượt |
 
-Phụ lục D có thể dùng thẳng các lệnh trong bảng. Tất cả mã thực nghiệm nằm trong dự án. AppTest chạy tự động, không cần khởi động máy chủ trước. Nếu thấy cảnh báo missing ScriptRunContext khi chạy AppTest, kiểm tra kết quả TC01–TC06 và mã thoát của tiến trình.
+Phụ lục C (tái lập thực nghiệm) có thể dùng thẳng các lệnh trong bảng. Tất cả mã thực nghiệm nằm trong dự án. AppTest chạy tự động, không cần khởi động máy chủ trước. Nếu thấy cảnh báo missing ScriptRunContext khi chạy AppTest, kiểm tra kết quả TC01–TC06 và mã thoát của tiến trình.
 
 ### Kết quả mở rộng
 
@@ -63,6 +63,9 @@ Bấm Ctrl+F và tìm tên hàm hoặc chữ “Bước”. Các phần có dấ
 | Đánh giá và bảng nhầm lẫn | test.py và evaluation.py | test_final, metrics, evaluate |
 | Chạy toàn bộ | main.py | kết quả trong thư mục results |
 | Một đầu vào và hai đầu ra | main.py và app.py | predict_one, nút dự đoán |
+| Mô hình cơ sở (Baseline) | baseline.py | baseline, results/baseline.csv |
+| Thực nghiệm mở rộng (5 seed, DT-log, sai số nhóm giá) | thuc_nghiem_bo_sung.py | chon_cay_log, phan_tich_sai_so, run_seed, results/summary.csv |
+| Kiểm thử tự động giao diện Streamlit | app_test.py | kiem_tra_goi_y, main, results/app_test_results.json |
 
 ## Nguồn và giới hạn
 
@@ -88,4 +91,4 @@ KNN tự gặp chính nó trên Train ở K=1 nên kết quả Train lạc quan.
 
 Giữ cấu hình mặc định trong app.py để thử OnePlus 11 5G. Kết quả dự kiến 53.844 INR và mức Cao. Bản ghi có giá 54.999 INR và 89 điểm. Gợi ý lấy tối đa ba máy Train trong ±20% giá dự đoán, xếp theo khoảng cách Euclidean.
 
-Xem CONG_THUC.md để ôn các công thức và đối chiếu ví dụ. Các bảng kết quả được tạo với Python 3.12, pandas 2.2.3 và scikit-learn 1.8.0.
+Xem CONG_THUC.md để ôn các công thức và đối chiếu ví dụ. Các bảng kết quả được tạo với Python 3.12 (xác minh nghiệm thu cuối trên Python 3.12.10), pandas 2.2.3 và scikit-learn 1.8.0.

@@ -121,7 +121,7 @@
     },
     "error_INR": null,
     "warnings": [
-      "Có thông số hoặc hãng ngoài phạm vi Train. Kết quả có thể kém chính xác."
+      "Ngoài phạm vi Train: RAM (GB), Hãng chưa có trong Train. Kết quả có thể kém chính xác."
     ],
     "suggestions": [
       {
