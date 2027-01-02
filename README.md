@@ -12,7 +12,7 @@ python main.py
 python -m streamlit run app.py
 ```
 
-Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Chương trình đã được kiểm thử trên Python 3.12.16 (Linux) và Python 3.12.10 (Windows).. Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
+Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Chương trình đã được kiểm thử trên Python 3.12.16 (Linux) và Python 3.12.10 (Windows). Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
 
 ## Tái lập các bảng trong báo cáo
 
