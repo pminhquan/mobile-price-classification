@@ -1,4 +1,4 @@
-# Công thức và ví dụ vấn đáp
+# Cơ sở lý thuyết và ví dụ tính toán
 
 ## Buổi 2 • Tiền xử lý
 
