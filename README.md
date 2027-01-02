@@ -12,7 +12,7 @@ python main.py
 python -m streamlit run app.py
 ```
 
-Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Đã kiểm tra trên Python 3.12.16 và xác minh nghiệm thu cuối trên Python 3.12.10. Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
+Có thể bấm Run trực tiếp trên app.py để mở web. Nếu trình duyệt chưa mở, bấm địa chỉ trong Terminal. Dừng bằng Ctrl+C. Chương trình đã được kiểm thử trên Python 3.12.16 (Linux) và Python 3.12.10 (Windows).. Khi dùng Windows, nếu Terminal lỗi dấu tiếng Việt, chạy `$env:PYTHONUTF8="1"` trong PowerShell trước khi chạy Python.
 
 ## Tái lập các bảng trong báo cáo
 
@@ -91,4 +91,4 @@ KNN tự gặp chính nó trên Train ở K=1 nên kết quả Train lạc quan.
 
 Giữ cấu hình mặc định trong app.py để thử OnePlus 11 5G. Kết quả dự kiến 53.844 INR và mức Cao. Bản ghi có giá 54.999 INR và 89 điểm. Gợi ý lấy tối đa ba máy Train trong ±20% giá dự đoán, xếp theo khoảng cách Euclidean.
 
-Xem CONG_THUC.md để ôn các công thức và đối chiếu ví dụ. Các bảng kết quả được tạo với Python 3.12 (xác minh nghiệm thu cuối trên Python 3.12.10), pandas 2.2.3 và scikit-learn 1.8.0.
+Các công thức và ví dụ tính toán được trình bày trong CONG_THUC.md. Kết quả thực nghiệm được tạo bằng Python 3.12, pandas 2.2.3 và scikit-learn 1.8.0.
